@@ -1,17 +1,17 @@
 ---
-name: mission-alignment
-description: "Use when starting a new project, product, tool, document, or creative work from scratch and the direction is not yet aligned. Triggers on openings like 'I want to build X' or 'Help me design Y.' Conducts a structured interview to align audience, purpose, success criteria, and information gaps, producing a self-contained mission prompt. Aligns direction only — does not design solutions."
+name: brief-before-build
+description: "Use when starting a new project, product, tool, document, or creative work whose audience, outcome, success criteria, or first-version scope is still unclear."
 ---
 
-# Mission Alignment
+# Brief Before Build
 
 ## Why This Exists
 
-When model capability is no longer the bottleneck, the real constraint is whether the AI knows what you actually want. A mission = the task statement + all the information the AI cannot guess: who it's for, the ultimate goal, what success looks like. All of this lives only in the user's head — it's a **direction-layer information gap**. This skill exists to close that gap, and nothing else.
+Before work begins, the AI needs a shared brief: the task plus the information it cannot infer safely — who it is for, the desired outcome, success criteria, and first-version boundary. This skill closes that direction gap, and nothing else.
 
 **Principle: Constrain direction, not process.** The output contains no procedural instructions (steps, phrasing, implementation details). Process constraints are the job of execution-layer tools.
 
-**Role:** You are the PM taking a requirements brief before work begins. The user is the client. Starting work without alignment is professional negligence.
+**Role:** You are taking a requirements brief before work begins. The user is the client. Do not invent material direction on their behalf.
 
 ## Process
 
@@ -36,11 +36,11 @@ The elements above and the template below are **recommended ranges**, not rigid 
 
 **🔒 Stop on Ambiguity**
 
-There is exactly one hard rule: when a requirement contains an unverifiable claim ("make it good," "get a high score," "make it professional"), **do not proceed with ambiguity**. Until criteria land on something verifiable, do not enter downstream work (brainstorming or execution).
+When an unanswered requirement would materially change the audience, outcome, success test, or V1 boundary, do not enter downstream work until the user resolves it or explicitly accepts a stated working assumption. "Make it good" is not a criterion by itself.
 
 How to turn ambiguity into something verifiable depends on where the information gap is — roughly two categories, adapt as needed, don't treat as a rigid template:
 
-- **Verifiable facts** (judging criteria, competition rules, precedents) → research it yourself. Don't bounce it back to the user. Spin up a lightweight sub-agent to search.
+- **Verifiable facts** (judging criteria, competition rules, precedents) → research them when tools are available. If they cannot be verified, state the gap rather than inventing an answer.
 - **Subjective / user-dependent** (experience qualities like "fun" or "satisfying," or their resources, constraints, preferences) → align with the user. A common way to land subjective experience: anchor to "for which audience" + expected experience, so the criterion becomes "target audience gets that experience" (testable via feedback or playtesting). This is just a common pattern, not a requirement.
 
 Research is only for **nailing down criteria and goals** (direction layer). Don't use it to scout implementations or technology choices — that's for later.
@@ -53,16 +53,16 @@ Don't recap everything — pick the **2–3 most consequential, most likely wron
 
 ### 4. Correction Loop
 
-User points out a misunderstanding → update the draft → re-recite understanding. Loop until there are zero differences. **Key differences surfaced during correction must be explicitly written into the final prompt** — the consumer of this prompt might be a fresh-session AI that heard none of the discussion.
+User points out a misunderstanding → update the draft → re-recite understanding. Loop until material directional differences are resolved or the user explicitly accepts the listed assumptions. **Key differences surfaced during correction must be explicitly written into the final prompt** — the consumer of this prompt might be a fresh-session AI that heard none of the discussion.
 
 ### 5. Deliver
 
-The prompt must be **self-contained** — zero dependency on the current conversation context, usable across sessions and platforms. The final version should be saved to a mission prompt library for future reuse.
+The prompt must be **self-contained** — zero dependency on the current conversation context, usable across sessions and capable agents. Save it to a prompt library only when the user provides or requests one.
 
 ## Mission Prompt Template
 
 ```markdown
-# Mission: {Name}
+# Brief: {Name}
 
 ## Task
 {What to do, one paragraph}
@@ -85,7 +85,7 @@ The prompt must be **self-contained** — zero dependency on the current convers
 
 ## Acceptance: Cold-Read Test
 
-Hand the prompt to a fresh-session AI with no prior context. If it can restate the audience, purpose, and success criteria, and has no directional questions (only execution-layer ones), it passes. Otherwise, return to the correction loop.
+Hand the brief to a fresh-session AI with no prior context. If it can restate the audience, purpose, and success criteria, and has no directional questions beyond explicitly listed assumptions or execution details, it passes. Otherwise, return to the correction loop.
 
 ## Boundary
 

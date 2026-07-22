@@ -1,30 +1,30 @@
-# Mission Alignment
+# Brief Before Build
 
-> **A skill that stops AI from building the wrong thing — by aligning direction before a single line of work begins.**
+> **Make your AI brief the job back before it builds.**
 
-When model capability is no longer the bottleneck, the real constraint is whether the AI knows what you actually want. Mission Alignment is a structured interview skill that closes the direction-layer information gap between you and your AI, producing a self-contained mission prompt that can be handed to any fresh session, on any platform.
+AI can build quickly. That does not mean it knows what you meant. Brief Before Build turns a vague request into a confirmed, self-contained brief before design or implementation starts.
 
 ---
 
 ## The Problem
 
-AI is great at execution. It's terrible at guessing what's in your head.
+AI is great at execution. It cannot reliably guess what is still in your head.
 
 You say "build me a landing page." The AI builds one. It looks fine. But it targets the wrong audience, solves the wrong problem, and misses the one thing that would actually move the needle. Three rounds of rewriting later, you're both exhausted.
 
-The root cause: **AI doesn't know what you haven't told it.** Audience, ultimate goal, what success actually looks like — this all lives in your head, and the AI will never ask the right questions unless you teach it how.
+The missing information is usually the audience, desired outcome, success test, and first-version boundary. If those choices remain implicit, a capable model can produce the wrong thing faster.
 
 ## What This Skill Does
 
-Mission Alignment is a PM-style intake interview. Before any design or implementation work begins, it:
+Brief Before Build is an intake interview for work whose direction is still unclear. Before any design or implementation work begins, it:
 
 1. **Assesses depth** — quick alignment (~3 questions) or full deep-dive, depending on stakes
 2. **Interviews systematically** — audience, purpose, verifiable success criteria, V1 focus, explicit exclusions
-3. **Stops on ambiguity** — "make it good" is not a criterion. Until criteria are verifiable, work does not proceed
-4. **Recites understanding** — exposes where the AI's mental model diverges from yours, before it's too late
-5. **Delivers a self-contained mission prompt** — usable across sessions, platforms, and models
+3. **Surfaces material ambiguity** — turns "make it good" into a decision, a verifiable criterion, or an explicitly accepted assumption
+4. **Briefs back its understanding** — exposes where the AI's mental model diverges from yours, before it builds
+5. **Delivers a self-contained brief** — usable in a fresh session or another capable agent
 
-The output is a single markdown document that any fresh AI session can read and immediately understand: who this is for, what success looks like, and what NOT to do.
+The output is a single markdown brief: who this is for, what success looks like, the first version's boundary, and the assumptions that matter.
 
 ## Quick Start
 
@@ -32,7 +32,7 @@ The output is a single markdown document that any fresh AI session can read and 
 
 ```bash
 git clone https://github.com/ericsun271/mission-alignment.git
-cp -r mission-alignment/SKILL.md ~/.claude/skills/mission-alignment/
+cp -r mission-alignment/SKILL.md ~/.claude/skills/brief-before-build/
 ```
 
 ### Use as a Standalone Prompt
@@ -53,10 +53,10 @@ The skill follows the [Agent Skills open standard](https://agentskills.io) (SKIL
 
 **Before:** "Help me design a game."
 
-**After Mission Alignment:**
+**After Brief Before Build:**
 
 ```markdown
-# Mission: Puzzle Game for Non-Gamers
+# Brief: Puzzle Game for Non-Gamers
 
 ## Task
 Design a casual puzzle game for mobile that can be played in under 3 minutes per session.
@@ -84,17 +84,17 @@ Nail a single core mechanic with 5 hand-crafted levels. No meta-progression, no 
 - The audience actively dislikes "gamey" UI tropes (fantasy themes, exaggerated animations, reward fanfares)
 ```
 
-## Why This Matters
+## What Makes It Different
 
-Most prompt engineering focuses on making AI execute better. Mission Alignment focuses on making sure AI executes the **right thing**. It's the difference between optimizing the build and optimizing the brief.
+Most prompt engineering tells AI how to execute. Brief Before Build checks whether the brief is actually shared. The crucial move is the brief-back: the AI states its consequential assumptions, including the one it is least certain about, so the client can correct it before work becomes expensive.
 
-This matters more as models get more capable. A more powerful model that builds the wrong thing faster is not an improvement.
+It does not design the solution or prescribe the process. It makes the direction explicit, then hands the work to the right next skill or agent.
 
 ## Author
 
 **Eric Sun** ([@ericsun271](https://github.com/ericsun271))
 
-Built out of frustration with AI that builds fast and aims wrong. If this skill saves you even one round of "no, that's not what I meant," it's done its job.
+Built out of frustration with AI that builds fast and aims wrong. If it prevents one round of "no, that's not what I meant," it has done its job.
 
 ## License
 
