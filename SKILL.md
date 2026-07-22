@@ -81,6 +81,10 @@ The prompt must be **self-contained** — zero dependency on the current convers
 
 ## Information Gaps You Need to Know
 - {AI's default assumption vs. actual requirement, surfaced during the correction loop}
+
+## Evaluation
+- **Target**: {What measurable outcome must this work achieve?}
+- **Expected Gain**: {What will the user gain when this target is met?}
 ```
 
 ## Acceptance: Cold-Read Test
